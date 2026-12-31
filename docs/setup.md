@@ -6,6 +6,10 @@ For an offline editor with a cookbook, download [Kindly.html](https://github.com
 
 For scripts in your system terminal, install [Node.js](https://nodejs.org/) 18 or newer. Use a maintained release. Check it with `node --version`. No npm install is required.
 
+## Double-click terminal
+
+In the extracted source folder, open **Kindly Terminal.command** on macOS or **Kindly Terminal.cmd** on Windows. The terminal starts in that folder. Keep the launcher beside the bin and src folders. On a Mac, the launcher checks your system Node installation first and can also use the Node runtime bundled with the ChatGPT desktop app if present. The command-line installer needs Node on PATH.
+
 ## macOS and Linux
 
 Use a new folder. Read [the script](../install.sh) before running it.

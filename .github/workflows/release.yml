@@ -1,0 +1,45 @@
+name: Publish Kindly
+on:
+  push:
+    branches: [main]
+    paths: ['releases/v*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kindly-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the interpreter and offline bundle
+        run: |
+          node tools/generate.js
+          git diff --exit-code
+          node --test tests/*.test.js
+          sh install.sh --local .
+      - name: Package the tested commit
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -f "releases/v$version.md"
+          git archive --format=tar.gz --prefix="kindly-$version/" -o "kindly-$version.tar.gz" HEAD
+          sha256sum Kindly.html "kindly-$version.tar.gz" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Create a versioned release with downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Kindly $VERSION" \
+            --notes-file "releases/v$VERSION.md" Kindly.html "kindly-$VERSION.tar.gz" SHA256SUMS.txt

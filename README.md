@@ -37,6 +37,8 @@ If you have the source folder, double-click `Kindly.html` there. The browser edi
 
 ## Get the terminal
 
+For a double-click launcher, extract the [source ZIP](https://github.com/oo2l2l2/kindly/archive/refs/tags/v0.1.0.zip). Open **Kindly Terminal.command** on macOS or **Kindly Terminal.cmd** on Windows. Use the installer below to make the command available from any folder.
+
 Install [Node.js](https://nodejs.org/) 18 or later. Kindly has no package dependencies. On macOS or Linux, download and inspect the [installer](install.sh), then run it.
 
 ```sh
