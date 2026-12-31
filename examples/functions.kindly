@@ -1,0 +1,14 @@
+# Basics | Convert temperatures
+# Define a function and test it at two known points.
+to fahrenheit(celsius)
+  give back celsius * 9 / 5 plus 32
+end
+
+say fahrenheit(20), "°F"
+
+test "freezing point"
+  expect fahrenheit(0) is 32
+end
+test "boiling point"
+  expect fahrenheit(100) is 212
+end

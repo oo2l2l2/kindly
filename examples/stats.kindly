@@ -1,0 +1,6 @@
+# Numbers | Summarize scores
+# Calculate a mean, median and spread.
+set scores to [10, 12, 14, 14, 100]
+say "Mean", average(scores)
+say "Median", median(scores)
+say "Spread", max(scores) minus min(scores)

@@ -1,0 +1,6 @@
+# Tools | Split a bill
+# Add a tip, split the total and format the amount.
+set meals to [12, 15.50, 19]
+set tip to 0.20
+set share to sum(meals) * (1 plus tip) / count(meals)
+say "Each person pays $" & fixed(share, 2)

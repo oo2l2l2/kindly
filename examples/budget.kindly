@@ -1,0 +1,8 @@
+# Tools | Check a budget
+# Sum costs by category.
+set expenses to [{kind: "food", amount: 20}, {kind: "travel", amount: 9}, {kind: "food", amount: 8}]
+set groups to group(expenses, "kind")
+for each kind in keys(groups)
+  say kind, sum(column(groups[kind], "amount"))
+end
+say "Remaining", 100 minus sum(column(expenses, "amount"))

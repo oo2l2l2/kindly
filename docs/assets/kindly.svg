@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Kindly">
+<rect width="900" height="220" rx="24" fill="#18382f"/>
+<g fill="none" stroke="#416155" stroke-width="2">
+<path d="M-10 80H94q25 0 25 25v30q0 25 25 25h87M-10 110h220M-10 140h56q25 0 25-25V85q0-25 25-25h135"/>
+<path d="M665 60h103q25 0 25 25v32q0 23 23 23h94M665 110h245M665 160h57q25 0 25-25v-30q0-25 25-25h138"/></g>
+<g fill="#beec99"><circle cx="231" cy="60" r="6"/><circle cx="231" cy="110" r="6"/><circle cx="231" cy="160" r="6"/></g>
+<g fill="#ffb99a"><circle cx="665" cy="60" r="6"/><circle cx="665" cy="110" r="6"/><circle cx="665" cy="160" r="6"/></g>
+<g transform="translate(264 47) scale(2.6)"><path d="M10 8h8v32h-8zm10 15Q21 7 39 8q-2 16-19 15" fill="#c4ef99"/><path d="M20 25q17-1 19 15-18 1-19-15" fill="#ffb99a"/></g>
+<text x="378" y="145" font-family="Georgia,serif" font-size="106" font-weight="bold" letter-spacing="-5" fill="#faf9ef">indly</text>
+</svg>

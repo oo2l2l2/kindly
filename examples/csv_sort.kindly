@@ -1,0 +1,6 @@
+# Sorting | Sort a spreadsheet
+# Turn CSV text into numeric records and export a sorted table.
+set rows to parse_csv("name,price\nTea,12\nCoffee,3\nMilk,2")
+map rows to put(it, "price", number(it.price))
+sort rows by price
+say csv(rows)

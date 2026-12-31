@@ -1,0 +1,8 @@
+# Sorting | Sort numbers
+# Compare smallest first and highest first.
+set scores to [4, 20, 1, 20, 9]
+sort scores smallest first
+say scores
+sort scores highest first
+say scores
+say "Top two distinct scores", take(unique(scores), 2)

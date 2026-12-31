@@ -1,0 +1,10 @@
+# Text | Count words
+# Convert a tally into a ranked list.
+set message to "Rain rain go away come again another day"
+set counts to tally(words(lower(message)))
+set rows to keys(counts)
+map rows to {word: it, hits: counts[it]}
+sort rows by hits descending then by word
+for each row in rows
+  say row.word, repeat_text("*", row.hits)
+end

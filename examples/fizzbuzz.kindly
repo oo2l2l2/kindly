@@ -1,0 +1,16 @@
+# Basics | Label multiples
+# Combine conditions inside a loop.
+for each n in range(1, 30)
+  set label to ""
+  if n modulo 3 is 0
+    set label to "Fizz"
+  end
+  if n modulo 5 is 0
+    set label to label & "Buzz"
+  end
+  if label is ""
+    say n
+  else
+    say label
+  end
+end

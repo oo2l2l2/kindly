@@ -1,0 +1,7 @@
+# Sorting | Put filenames in order
+# Compare digit groups by value.
+set photos to ["lake10.jpg", "Lake2.jpg", "lake1.jpg"]
+sort photos
+for each photo in photos
+  say photo
+end

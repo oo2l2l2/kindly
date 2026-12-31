@@ -1,0 +1,6 @@
+# Basics | Make a times table
+# Build a multiplication table with repeat.
+set factor to 7
+repeat 10 times
+  say index, "×", factor, "=", index * factor
+end

@@ -1,0 +1,17 @@
+# Sorting | Rank players
+# Break ties by name and show the top three.
+set players to [
+  {name: "Kai", score: 82},
+  {name: "Nora", score: 96},
+  {name: "Ada", score: 96},
+  {name: "Sam", score: 74}
+]
+
+sort players by score descending then by name
+
+say "Top three"
+set rank to 0
+for each player in take(players, 3)
+  add 1 to rank
+  say rank & ".", player.name, "·", player.score
+end

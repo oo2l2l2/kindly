@@ -1,0 +1,6 @@
+# Tools | Draw a bar chart
+# Count votes and display one block per vote.
+set votes to tally(words("red blue blue green red blue"))
+for each color in sorted(keys(votes))
+  say color, repeat_text("■", votes[color])
+end

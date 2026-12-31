@@ -1,0 +1,8 @@
+# Sorting | Clean a shopping list
+# Remove blanks and repeated items before sorting.
+set cart to [" Pear ", "apple", "", "PEAR", "mint"]
+map cart to lower(trim(it))
+keep cart where it is not ""
+set cart to unique(cart)
+sort cart
+say join(cart, ", ")

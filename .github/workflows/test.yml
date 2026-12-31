@@ -1,0 +1,23 @@
+name: Test Kindly
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/language.test.js tests/cli.test.js tests/studio.test.js
+      - run: node tools/generate.js
+      - run: git diff --exit-code
+      - if: runner.os != 'Windows'
+        run: sh install.sh --local .
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\install.ps1

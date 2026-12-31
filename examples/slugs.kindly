@@ -1,0 +1,5 @@
+# Text | Name a batch of files
+# Turn titles into numbered filenames.
+set titles to ["First Light", "A rainy day", "Starlight!"]
+map titles to pad(text(index), 2) & "-" & slug(it) & ".txt"
+say join(titles, "\n")

@@ -1,0 +1,24 @@
+# Numbers | Find prime numbers
+# Stop as soon as a divisor is found.
+to prime(n)
+  if n is less than 2
+    return false
+  end
+  set d to 2
+  while d * d <= n
+    if n modulo d is 0
+      return false
+    end
+    add 1 to d
+  end
+  return true
+end
+
+set candidates to range(1, 100)
+keep candidates where prime(it)
+say candidates
+
+test "two is prime"
+  expect prime(2)
+  expect not prime(4)
+end

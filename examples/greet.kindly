@@ -1,0 +1,8 @@
+# Basics | Ask a question
+# Use an answer from the keyboard.
+ask "What is your name?" into name
+if trim(name) is ""
+  say "Welcome, friend!"
+else
+  say "Welcome,", title(trim(name))
+end

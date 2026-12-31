@@ -1,0 +1,5 @@
+# Text | Make initials
+# Split a full name and collect the first letters.
+set parts to words("Amara Jo Lee")
+map parts to upper(first(it))
+say join(parts, ".") & "."

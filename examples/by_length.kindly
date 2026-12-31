@@ -1,0 +1,6 @@
+# Sorting | Sort words by length
+# Make a custom key, then use the normal sorter.
+set labels to ["walnut", "fig", "peach", "lime", "pear"]
+map labels to {word: it, length: count(it)}
+sort labels by length then by word
+say column(labels, "word")

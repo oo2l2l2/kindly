@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindly Studio</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f8f8f3;--ink:#193b33;--muted:#5c7168;--line:#d9dfd7;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--accent:#c4ef99}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+button,input,textarea{font:inherit;color:inherit}input,button{background:transparent;border:0;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:8px 12px;white-space:nowrap;border-radius:9px;font-size:14px;font-weight:550}
+button:hover{background:#17372a0d}button:focus-visible,input:focus-visible{outline:2px solid #609c71;outline-offset:1px}
+button svg,label svg,.filename svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p,pre{margin:0}h2{font-size:17px;font-weight:620;letter-spacing:-.4px}
+header,.brand,.actions,.bar,.sidehead,.intro,.foot,footer,.filename,.search,#prompt{display:flex;align-items:center;justify-content:space-between}
+header{height:76px;padding:0 3%;border-bottom:1px solid var(--line);background:#fff}
+.brand{font:700 30px/1 Georgia,serif;letter-spacing:-1.5px;gap:10px}
+.brand span{font:450 20px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);letter-spacing:-.8px}
+.actions{gap:6px}.outline{border:1px solid #ccd6cb;background:white}.outline:hover{background:#edf3e9}
+.wide{margin-left:-6px}#guide{margin-left:7px}
+main{display:grid;grid-template-columns:clamp(224px,20vw,298px) minmax(0,1fr);height:calc(100dvh - 76px);min-height:520px}
+aside{border-right:1px solid var(--line);padding:28px 15px 0;display:flex;flex-direction:column;min-height:0}
+.sidehead{padding:0 9px 15px}.sidehead span{background:#e6eae1;color:var(--muted);padding:2px 9px;font-size:12px;border-radius:9px}
+.search{background:white;border:1px solid var(--line);gap:7px;padding:9px 11px;border-radius:10px;color:var(--muted);margin:0 4px}
+.search input{width:100%;font-size:14px}.search input:focus-visible{outline:0}.search:focus-within{border-color:#548865}
+nav{overflow-y:auto;min-height:0;padding:0 4px 24px;scrollbar-width:thin}
+nav h3,#category{font-size:11px;line-height:1.5;font-weight:670;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+nav h3{margin:22px 10px 8px}nav button{display:flex;justify-content:flex-start;width:100%;font-weight:450;padding:8px 10px;white-space:normal;text-align:left}
+nav button[aria-current=true],#topics .active{background:#dcf1cd;color:#183d2d;font-weight:600}
+#desk{padding:0 clamp(16px,3vw,54px);max-width:1800px;width:100%;margin:auto;display:flex;flex-direction:column;height:100%;min-height:0}
+.intro{padding:clamp(17px,3.6vh,44px) 0 23px;gap:12px}
+#category{color:#51775b}h1{font:500 clamp(30px,3.2vw,46px)/1.16 Georgia,serif;letter-spacing:-1.3px;margin:5px 0 7px}#note{color:var(--muted)}
+.panels{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(268px,1fr);gap:16px}
+.panel{border-radius:17px;overflow:hidden;min-height:0;display:flex;flex-direction:column;box-shadow:0 2px 5px #203f2b06}
+#editor{background:white;border:1px solid var(--line)}
+.bar{min-height:63px;padding:0 16px 0 20px;border-bottom:1px solid var(--line);gap:6px}
+.filename{font:13px var(--mono);gap:8px;min-width:0}#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#run{background:var(--ink);color:var(--accent);padding:9px 17px}
+#run:hover{background:#316455}
+.codebox{position:relative;flex:1;overflow:hidden;display:flex}
+#numbers,#color,#source,#log,#command{font:14px/1.8 var(--mono);font-variant-ligatures:none;tab-size:2}
+#numbers,#color,#source{white-space:pre;margin:0;padding:20px 0;border:0}
+#numbers{min-width:46px;color:#98a49b;text-align:right;padding-right:14px;user-select:none}
+#viewport{flex:1;overflow:hidden;position:relative}
+#color,#source{position:absolute;top:0;left:0;padding-right:18px}
+#source{resize:none;width:100%;height:100%;outline:none;color:transparent;caret-color:#16291c;-webkit-text-fill-color:transparent;overflow:auto}
+#source::selection{background:#5588ee38}
+#color{pointer-events:none;color:#21382e}
+.kw{color:#7143b6}.str{color:#147354}.num{color:#ad441b}.comment{color:#75837c}.fn{color:#235aa7}
+.foot,footer{font-size:12px;color:var(--muted);min-height:43px;padding:0 18px;border-top:1px solid var(--line)}
+footer{padding:0 2px;border:none;min-height:52px}
+#console{background:#172f2a;color:#f4f6e9;--line:#344c45}
+#console h2{font-size:15px;letter-spacing:0}.angle{font:bold 19px var(--mono);margin-right:6px;color:var(--accent)}
+#console button,#console .foot{color:#b6c6bc}#console button:hover{background:#ffffff14}
+#log{padding:18px 21px;flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .err{color:#ffb9a2}#log .cmd{color:var(--accent)}#log .info{color:#9dbaac;font-size:13px}
+#prompt{gap:10px;padding:5px 8px 5px 13px;margin:10px 14px 15px;border-radius:9px;border:1px solid #466257;background:#203c34}
+#prompt:focus-within{border-color:var(--accent)}#prompt span{font-size:25px;color:var(--accent)}
+#command{flex:1;outline:0}#command::placeholder{color:#a4b7af}#prompt button{font-size:18px;padding:4px 8px}
+#status.ok{color:var(--accent)}#status.bad{color:#ffc1a7}
+#help{font:13px var(--mono);padding:6px}
+#recipes{display:none}
+dialog{border:none;border-radius:18px;width:min(780px,94vw);height:86dvh;background:var(--paper);color:inherit;padding:0}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#071d19a3}
+#topics{display:flex;flex-wrap:wrap;gap:5px;padding:12px 16px}
+article{overflow:auto;padding:10px 26px 32px}article h2{margin:20px 0 8px}article p{margin:9px 0}article pre{white-space:pre-wrap;background:#e7efe3;padding:12px;border-radius:10px;font:14px/1.65 var(--mono)}
+article h3{font:600 15px var(--mono);margin:26px 0 6px}
+@media(max-width:1100px){main{grid-template-columns:1fr}#recipes{display:inline-flex;padding:4px 8px;border:1px solid var(--line);margin-right:12px}#category{display:inline-block}aside{display:none}aside.open{display:flex;position:fixed;z-index:4;top:76px;bottom:0;width:280px;background:var(--paper);box-shadow:0 0 0 100vw #071d1966}.intro{padding-top:16px}}
+@media(max-width:760px){header{height:62px}.brand{font-size:24px}.brand svg{width:31px}.wide,.brand span,.actions>button:not(#run) svg{display:none}.actions{gap:0}button{padding:7px 9px;font-size:13px}main{display:block;height:auto}aside.open{top:62px}.panels{display:flex;flex-direction:column}.intro{align-items:flex-start}.intro button{font-size:12px}#editor{height:54dvh;min-height:340px}#console{height:390px}.bar{min-height:52px;padding:0 12px}.foot,footer{font-size:11px}#numbers,#color,#source,#log{font-size:13px}#numbers{min-width:34px;padding-right:9px}#note{font-size:14px}#command{font-size:16px}footer{gap:20px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v11zM3 11h18"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M4 16v4h16v-4"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 13 5 5 9-12"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</svg>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#23453c"/><path d="M12 10h8v28h-8zm9 13Q22 9 38 10q-2 14-17 13" fill="#caf09e"/><path d="M21 25q15-1 17 13-16 1-17-13" fill="#ffb99a"/></svg>Kindly <span>Studio</span></div>
+<div class="actions">
+<button id="open"><svg><use href="#folder"/></svg>Open</button><input id="filepick" type="file" accept=".kindly,.txt" hidden>
+<button id="savefile"><svg><use href="#save"/></svg>Save<span class="wide"> .kindly</span></button>
+<button id="guide" class="outline"><svg><use href="#book"/></svg>Guide</button>
+</div>
+</header>
+<main>
+<aside id="side">
+<div class="sidehead"><h2>Cookbook</h2><span id="total"></span></div>
+<label class="search"><svg><use href="#glass"/></svg><input type="search" placeholder="Find a recipe" id="filter" aria-label="Search cookbook"></label>
+<nav id="list" aria-label="Cookbook"></nav>
+</aside>
+<section id="desk">
+<div class="intro">
+<div><button id="recipes"><svg><use href="#book"/></svg>Recipes</button><div id="category"></div><h1 id="title"></h1><p id="note"></p></div>
+<button id="new" class="outline"><svg><use href="#plus"/></svg>New file</button>
+</div>
+<div class="panels">
+<section id="editor" class="panel">
+<div class="bar"><div class="filename"><svg><use href="#file"/></svg><span id="filename"></span></div><div class="actions"><button id="tests" title="Run test blocks">Test</button><button id="run" title="Run program (Ctrl or Command + Enter)"><svg viewBox="0 0 16 16" style="width:14px;fill:currentColor;stroke:none"><path d="M3 1L15 8 3 15z"/></svg>Run</button></div></div>
+<div class="codebox"><pre id="numbers" aria-hidden="true"></pre><div id="viewport"><pre id="color" aria-hidden="true"></pre><textarea id="source" aria-label="Kindly source code" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div></div>
+<div class="foot"><span id="cursor"></span><span>⌘ / Ctrl + Enter to run</span></div>
+</section>
+<section id="console" class="panel">
+<div class="bar"><h2><span class="angle">›_</span> Terminal</h2><button id="clear">Clear</button></div>
+<div id="log" role="log" aria-label="Program output"></div>
+<form id="prompt"><span>›</span><input id="command" placeholder="Type a command…" autocomplete="off" aria-label="Kindly command" autocapitalize="off" spellcheck="false"><button aria-label="Submit command">↵</button></form>
+<div class="foot"><span id="status">Ready</span><button id="help">.help</button></div>
+</section>
+</div>
+<footer><span>Kindly 0.1.0</span><span>Runs locally · Save your work before closing</span></footer>
+</section>
+</main>
+<dialog id="manual"><div class="bar"><h2>Kindly guide</h2><button id="close" aria-label="Close guide">✕</button></div>
+<div id="topics"></div><article id="page"></article></dialog>
+<script>const kindlyLoad = (()=>{
+const modules={
+"./parser":function(module,require){
+'use strict'
+
+// Each statement occupies one logical line. Delimiters allow longer expressions.
+class KindlyError extends Error {
+  constructor(message, at) {
+    super(message)
+    this.name = 'KindlyError'
+    this.at = at
+  }
+  explain() {
+    const a = this.at
+    if (!a) return this.message
+    return a.file + ':' + a.line + ':' + a.col + '  ' + this.message +
+      '\n  ' + a.source + '\n  ' + ' '.repeat(a.col - 1) + '^'
+  }
+}
+function fail(message, at) { throw new KindlyError(message, at) }
+const closing = new Map([['(', ')'], ['[', ']'], ['{', '}']])
+const token = /\s+|#[^\n]*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[\p{L}_][\p{L}\p{M}\d_]*|==|!=|>=|<=|[-+*/%&=<>()[\]{},.:]/iuy
+function lex(source, file) {
+  const lines = [], stack = []
+  let row = []
+  source.replace(/^\uFEFF/, '').split(/\r\n?|\n/).forEach((s, index) => {
+    for (let i = 0; i < s.length;) {
+      const at = {file, line: index + 1, col: i + 1, source: s}
+      token.lastIndex = i
+      const match = token.exec(s)
+      if (!match) fail(/["']/.test(s[i]) ? 'Close the text with a matching quote.' :
+        'Unexpected character ' + JSON.stringify(s[i]) + '.', at)
+      i = token.lastIndex
+      const raw = match[0]
+      if (/^[\s#]/.test(raw)) continue
+      const t = {...at, raw, key: raw.toLowerCase(), type: 'symbol'}
+      if (/^["']/.test(raw)) {
+        t.type = 'literal'
+        try {
+          t.value = raw[0] === '"' ? JSON.parse(raw) :
+            JSON.parse('"' + raw.slice(1,-1).replace(/\\'|\\.|"/g, x =>
+              x === "\\'" ? "'" : x === '"' ? '\\"' : x) + '"')
+        } catch { fail('Check the backslashes in this text. Use \\n for a new line.', at) }
+      } else if (/^(?:\d|\.\d)/.test(raw)) {
+        t.type = 'literal'
+        t.value = Number(raw)
+        if (!Number.isFinite(t.value)) fail('This number is too large.', at)
+      } else if (/^[\p{L}_]/u.test(raw)) t.type = 'word'
+      if (closing.has(raw)) stack.push(t)
+      if ([')',']','}'].includes(raw) && closing.get(stack.pop()?.raw) !== raw)
+        fail('This ' + raw + ' has no matching opening symbol.', t)
+      row.push(t)
+    }
+    if (!stack.length && row.length) {
+      lines.push(row)
+      row = []
+    }
+  })
+  if (stack.length) fail('Add a closing ' + closing.get(stack.at(-1).raw) + '.', stack.at(-1))
+  return lines
+}
+
+const ops = [
+  ['or',1], ['and',2],
+  ['is greater than or equal to',3,'>='], ['is less than or equal to',3,'<='],
+  ['is at least',3,'>='], ['is at most',3,'<='], ['is greater than',3,'>'],
+  ['is more than',3,'>'], ['is less than',3,'<'], ['is not equal to',3,'!='],
+  ['is equal to',3,'='], ['is not',3,'!='], ['is',3,'='], ['equals',3,'='],
+  ['==',3,'='], ['=',3], ['!=',3], ['<',3], ['>',3], ['<=',3], ['>=',3],
+  ['contains',3], ['starts with',3], ['ends with',3],
+  ['&',4], ['+',5], ['-',5], ['plus',5,'+'], ['minus',5,'-'],
+  ['multiplied by',6,'*'], ['divided by',6,'/'], ['modulo',6,'%'], ['*',6], ['/',6], ['%',6]
+].map(([phrase,prec,op=phrase])=>({words:phrase.split(' '),prec,op}))
+
+const literals = new Map([['true',true],['yes',true],['false',false],['no',false],['nothing',null]])
+class Line {
+  constructor(tokens) { this.tokens = tokens; this.i = 0 }
+  get at() { return this.tokens[this.i] || {...this.tokens.at(-1), col:this.tokens.at(-1).source.length+1, key:''} }
+  take() { const t=this.at; this.i++; return t }
+  match(...words) {
+    if (words.every((w,j)=>this.tokens[this.i+j]?.key === w)) {
+      this.i += words.length
+      return true
+    }
+    return false
+  }
+  need(w) { if (!this.match(w)) fail('Expected “' + w + '” here.',this.at) }
+  name(field=false) {
+    const t=this.at
+    if (t.type !== 'word') fail('Choose a name such as scores or first_name.', t)
+    if (!field && (literals.has(t.key) || t.key === 'not')) fail('Choose another name. “'+t.raw+'” has a special meaning.',t)
+    this.i++
+    return field ? t.raw : t.key
+  }
+  end() {
+    if (this.at.key) fail('I didn’t expect “'+this.at.raw+'” here. Put each instruction on its own line.',this.at)
+  }
+  sequence(close, read) {
+    const items=[]
+    if (!this.match(close)) {
+      do { items.push(read()) } while(this.match(',') && this.at.key !== close)
+      this.need(close)
+    }
+    return items
+  }
+  expr(min=1) {
+    const at=this.at
+    let e
+    if (!at.key) fail('Add a value here, such as 3 or "hello".',at)
+    if (this.match('(')) { e=this.expr(); this.need(')') }
+    else if (this.match('[')) e={kind:'list',items:this.sequence(']',()=>this.expr()),at}
+    else if (this.match('{')) {
+      const seen = new Set()
+      const items=this.sequence('}',()=>{
+        const t=this.at
+        const name=typeof t.value === 'string' ? this.take().value : this.name(true)
+        if (seen.has(name)) fail('This field appears twice.',t)
+        seen.add(name)
+        this.need(':')
+        return [name,this.expr()]
+      })
+      e={kind:'record',items,at}
+    } else if (this.match('-') || this.match('not')) {
+      e={kind:'unary',op:at.key,arg:this.expr(at.key==='not'?3:7),at}
+    } else if (at.type==='literal' || literals.has(at.key)) {
+      this.take()
+      e={kind:'literal',value:at.type==='literal'?at.value:literals.get(at.key),at}
+    } else if (at.type==='word') {
+      const name=this.name()
+      if (this.match('(')) e={kind:'call',name,args:this.sequence(')',()=>this.expr()),at}
+      else e={kind:'variable',name,at}
+    } else fail('Expected a number, text, name, list or record here.',at)
+    while (this.at.key) {
+      const pos=this.at
+      if (this.match('.')) {
+        e={kind:'get',base:e,index:{kind:'literal',value:this.name(true),at:pos},at:pos}
+      } else if (this.match('[')) {
+        e={kind:'get',base:e,index:this.expr(),at:pos}
+        this.need(']')
+      } else {
+        const op=ops.find(o=>o.prec>=min && this.match(...o.words))
+        if (!op) break
+        e={kind:'binary',op:op.op,left:e,right:this.expr(op.prec+1),at:pos}
+      }
+    }
+    return e
+  }
+  statement(context) {
+    const at=this.at
+    const kind=at.key
+    this.take()
+    switch(kind) {
+      case 'say': case 'show': case 'print': {
+        const args=[this.expr()]
+        while (this.match(',')) args.push(this.expr())
+        return {kind:'say',args,at}
+      }
+      case 'set': case 'let': {
+        const name=this.name()
+        if (!this.match('=') && !this.match('to') && !this.match('be')) fail('Try “set '+name+' to 10”.',this.at)
+        return {kind:'set',name,value:this.expr(),at}
+      }
+      case 'ask': {
+        const value=this.expr()
+        this.need('into')
+        return {kind,name:this.name(),value,at}
+      }
+      case 'add': {
+        const value=this.expr()
+        this.need('to')
+        return {kind,name:this.name(),value,at}
+      }
+      case 'sort': {
+        const name=this.name(), keys=[]
+        do {
+          let field=null
+          if (this.match('by')) field=typeof this.at.value==='string'?this.take().value:this.name(true)
+          const desc=this.match('descending') || this.match('highest','first') || this.match('largest','first')
+          if (!desc && !this.match('ascending') && !this.match('lowest','first')) this.match('smallest','first')
+          keys.push({field,desc})
+        } while (this.match('then'))
+        return {kind,name,keys,at}
+      }
+      case 'keep': case 'map': {
+        const name=this.name()
+        this.need(kind==='keep'?'where':'to')
+        return {kind,name,value:this.expr(),at}
+      }
+      case 'if': case 'while': case 'expect': {
+        const value=this.expr()
+        if (kind==='if') this.match('then')
+        return {kind,value,at}
+      }
+      case 'repeat': {
+        const value=this.expr()
+        this.need('times')
+        return {kind,value,at}
+      }
+      case 'for': {
+        this.need('each')
+        const name=this.name()
+        this.need('in')
+        return {kind,name,value:this.expr(),at}
+      }
+      case 'to': {
+        if (!context.top) fail('Define functions outside other blocks.',at)
+        const name=this.name()
+        this.need('(')
+        const params=this.sequence(')',()=>this.name())
+        if (new Set(params).size !== params.length) fail('Give each input a different name.',at)
+        return {kind,name,params,at}
+      }
+      case 'test': {
+        if (!context.top || typeof this.at.value!=='string') fail('Start a test outside other blocks with test "name".',at)
+        return {kind,name:this.take().value,at}
+      }
+      case 'return': case 'give':
+        if (!context.fn) fail('Use return inside a function.',at)
+        if (kind==='give') this.need('back')
+        return {kind:'return',value:this.expr(),at}
+      case 'break': case 'continue':
+        if (!context.loop) fail('Use '+kind+' inside a loop.',at)
+        return {kind,at}
+      case 'write': case 'append': {
+        const value=this.expr()
+        this.need('to')
+        return {kind,value,path:this.expr(),at}
+      }
+      case 'else': case 'end': fail('There is no open block for “'+kind+'”.',at)
+      default:
+        this.i--
+        return {kind:'expression',value:this.expr(),at}
+    }
+  }
+}
+
+function parse(source,file='<input>') {
+  const lines=lex(source,file)
+  let i=0
+  function block(context,open,allowElse=false) {
+    const result=[]
+    while (i<lines.length) {
+      const line=new Line(lines[i++])
+      if (open && line.match('end')) { line.end(); return {body:result} }
+      if (allowElse && line.match('else')) {
+        line.end()
+        return {body:result,other:block(context,open).body}
+      }
+      const s=line.statement(context)
+      line.end()
+      const loop=['for','while','repeat'].includes(s.kind)
+      if (loop || ['if','to','test'].includes(s.kind)) {
+        const inner={fn:context.fn||s.kind==='to',loop:context.loop||loop}
+        Object.assign(s,block(inner,s,s.kind==='if'))
+      }
+      result.push(s)
+    }
+    if (open) fail('Add “end” to close this '+open.kind+' block.',open.at)
+    return {body:result}
+  }
+  return block({top:true}).body
+}
+
+module.exports={parse,fail,KindlyError}
+
+},
+"./library":function(module,require){
+'use strict'
+
+const {fail} = require('./parser')
+const list = Array.isArray
+const record = x => typeof x==='object' && x!==null && !list(x)
+const type = x => x===null?'nothing':list(x)?'list':record(x)?'record':
+  ({string:'text',boolean:'boolean',number:'number'})[typeof x]
+function as(x,expected) {
+  if (type(x)!==expected) fail('I need '+expected+' here. I got '+type(x)+'.')
+  return x
+}
+function number(x) {
+  if (!Number.isFinite(x)) fail(typeof x==='number'?'This calculation has no finite result.':'I need a number. Try number("42") to convert text.')
+  return x
+}
+function integer(x) {
+  if (!Number.isSafeInteger(x)) fail('Use a whole number within the safe integer range.')
+  return x
+}
+function size(x) {
+  if (integer(x)<0) fail('Use a count of zero or more.')
+  return x
+}
+const text = x=>as(x,'text')
+const items = x=>as(x,'list')
+const sequence = x=>list(x)?x:Array.from(text(x))
+const fields = x=>Object.keys(as(x,'record'))
+const show = x=>x===null?'nothing':typeof x==='object'?JSON.stringify(x):String(x)
+function equal(a,b) {
+  if (a===b) return true
+  if (a===null || b===null || typeof a!=='object' || typeof b!=='object' || list(a)!==list(b)) return false
+  const keys=Object.keys(a)
+  return keys.length===Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k) && equal(a[k],b[k]))
+}
+function get(x,k) {
+  if (record(x)) {
+    if (!Object.hasOwn(x,text(k))) fail('There is no field named “'+k+'”. Fields here include '+(fields(x).join(', ')||'none')+'.')
+    return x[k]
+  }
+  const seq=sequence(x)
+  if (integer(k)<1 || k>seq.length) fail('Position '+k+' is outside this '+type(x)+'. Positions start at 1. Length is '+seq.length+'.')
+  return seq[k-1]
+}
+const collator = new Intl.Collator('en',{numeric:true,sensitivity:'base'})
+function compare(a,b) {
+  if (typeof a!=='number' && typeof a!=='string' || typeof a!==typeof b)
+    fail('Compare two numbers or two texts. For records, sort by a field.')
+  return typeof a==='number'? a-b : collator.compare(a,b)
+}
+// Sort a copy and validate every key before publishing the new list.
+function sortBy(values,keys=[{field:null}]) {
+  const result=items(values).slice()
+  const pick=(row,key)=>key.field===null?row:get(as(row,'record'),key.field)
+  for (const key of keys) {
+    let kind
+    for (const row of result) {
+      const value=pick(row,key)
+      if ((!['string','number'].includes(typeof value)) || (kind && typeof value!==kind))
+        fail('Sort a list of numbers or texts. For records try “sort rows by name”. Each key needs one type.')
+      kind=typeof value
+    }
+  }
+  return result.sort((a,b)=>{
+    for (const key of keys) {
+      const n=compare(pick(a,key),pick(b,key))
+      if (n) return key.desc?-n:n
+    }
+    return 0
+  })
+}
+function contains(x,v) {
+  if (record(x)) return Object.hasOwn(x,text(v))
+  if (list(x)) return x.some(y=>equal(y,v))
+  return text(x).includes(text(v))
+}
+function csv(data) {
+  const s=text(data).replace(/^\uFEFF/,'')
+  if (!s) return []
+  const rows=[]
+  let row=[], value='', quoted=false, closed=false
+  for (let i=0;i<s.length;i++) {
+    const c=s[i]
+    if (quoted) {
+      if (c!=='"') value+=c
+      else if (s[i+1]==='"') {value+='"'; i++}
+      else {quoted=false; closed=true}
+    } else if (c===',' || c==='\r' || c==='\n') {
+      row.push(value); value=''; closed=false
+      if (c!==',') {
+        rows.push(row); row=[]
+        if (c==='\r' && s[i+1]==='\n') i++
+      }
+    } else if (closed) fail('Expected a comma or line break after a quoted CSV field.')
+    else if (c==='"') {
+      if (value) fail('A CSV quote must start a field.')
+      quoted=true
+    } else value+=c
+  }
+  if (quoted) fail('Close the last quoted CSV field.')
+  if (row.length || value || closed) rows.push([...row,value])
+  const names=rows.shift()
+  if (names.includes('') || names.length!==new Set(names).size) fail('Give every CSV column a different, nonempty heading.')
+  return rows.map((r,i)=>{
+    if (r.length!==names.length) fail('CSV row '+(i+2)+' needs '+names.length+' fields.')
+    return Object.fromEntries(names.map((name,j)=>[name,r[j]]))
+  })
+}
+function toCSV(rows) {
+  const names=[...new Set(items(rows).flatMap(fields))]
+  if (!rows.length) return ''
+  if (!names.length || names.includes('')) fail('CSV needs named fields.')
+  function quote(v) {
+    const s=v===null?'':show(v)
+    return /[",\n\r]/.test(s)?'"'+s.replaceAll('"','""')+'"':s
+  }
+  return [names,...rows.map(r=>names.map(k=>Object.hasOwn(r,k)?r[k]:''))]
+    .map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'
+}
+
+const library=new Map()
+function define(group,signature,example,description,fn) {
+  const [name,params]=signature.slice(0,-1).split('(')
+  const count=params?params.split(',').length:0
+  library.set(name,{name,group,signature,count,example,description,fn})
+}
+const add=group=>(...args)=>define(group,...args)
+const lists=add('Lists')
+lists('count(value)','count(["a", "b"])','Count items, characters or fields.',x=>record(x)?fields(x).length:sequence(x).length)
+lists('first(value)','first([9, 4])','Get position 1.',x=>get(x,1))
+lists('last(value)','last("hello")','Get the final item.',x=>get(x,sequence(x).length))
+lists('take(list, amount)','take([7, 8, 9], 2)','Keep the first few items.',(x,n)=>items(x).slice(0,size(n)))
+lists('drop(list, amount)','drop([7, 8, 9], 2)','Skip the first few items.',(x,n)=>items(x).slice(size(n)))
+lists('range(start, finish)','range(5, 1)','Count up or down, including both ends.',(a,b)=>{
+  const n=Math.abs(integer(a)-integer(b))+1
+  if (n>1000000) fail('Use a range of at most one million numbers.')
+  return Array.from({length:n},(_,i)=>a+(a>b?-i:i))
+})
+lists('sorted(list)','sorted(["part10", "part2"])','Sort a copy, smallest first.',x=>sortBy(x))
+lists('ranked(rows, field)','ranked([{n: 1}, {n: 3}], "n")','Sort records by one field, highest first.',(x,k)=>sortBy(x,[{field:text(k),desc:true}]))
+lists('reverse(value)','reverse([3, 1])','Reverse a list or text.',x=>list(x)?x.slice().reverse():sequence(x).reverse().join(''))
+lists('unique(list)','unique([2, 4, 2])','Keep the first of each distinct value.',x=>{
+  if (items(x).every(v=>typeof v!=='object')) return [...new Set(x)]
+  const out=[]
+  for (const v of x) if (!contains(out,v)) out.push(v)
+  return out
+})
+lists('combine(left, right)','combine([1], [2, 3])','Join two lists.',(x,y)=>items(x).concat(items(y)))
+lists('flatten(list)','flatten([[1, 2], [3]])','Remove one level of lists.',x=>items(x).flat())
+lists('chunks(list, width)','chunks(range(1, 5), 2)','Split into smaller lists.',(x,n)=>{
+  if (integer(n)<1) fail('Use a positive chunk width.')
+  return Array.from({length:Math.ceil(items(x).length/n)},(_,i)=>x.slice(i*n,i*n+n))
+})
+lists('position(list, item)','position(["a", "b"], "b")','Find the first position, or 0 if absent.',(x,y)=>items(x).findIndex(v=>equal(v,y))+1)
+lists('without(list, item)','without([3, 2, 3], 3)','Remove every match.',(x,y)=>items(x).filter(v=>!equal(v,y)))
+lists('shuffle(list)','shuffle(range(1, 5))','Make a randomly reordered copy.',x=>{
+  const a=items(x).slice()
+  for (let i=a.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1))
+    ;[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+})
+lists('pick(list)','pick(["heads", "tails"])','Choose one item at random.',x=>get(x,1+Math.floor(Math.random()*items(x).length)))
+const records=add('Records')
+records('keys(record)','keys({city: "Rome"})','List field names.',fields)
+records('values(record)','values({x: 3, y: 4})','List field values.',x=>Object.values(as(x,'record')))
+records('has(record, key)','has({x: 3}, "x")','Check whether a field exists.',(r,k)=>Object.hasOwn(as(r,'record'),text(k)))
+records('lookup(record, key, fallback)','lookup({}, "color", "blue")','Read a field or use a default.',(r,k,d)=>Object.hasOwn(as(r,'record'),text(k))?r[k]:d)
+records('put(record, key, value)','put({x: 1}, "x", 8)','Return a record with a field added or replaced.',(r,k,v)=>({...as(r,'record'),[text(k)]:v}))
+records('merge(left, right)','merge({x: 1}, {y: 2})','Combine fields, preferring the right side.',(x,y)=>({...as(x,'record'),...as(y,'record')}))
+records('column(rows, key)','column([{x: 4}, {x: 8}], "x")','Collect one field from each row.',(x,k)=>items(x).map(r=>get(as(r,'record'),text(k))))
+records('group(rows, key)','group([{team: "red"}], "team")','Collect records under each field value.',(x,k)=>{
+  const result=Object.create(null)
+  for (const r of items(x)) (result[show(get(as(r,'record'),text(k)))]??=[]).push(r)
+  return result
+})
+records('tally(list)','tally(["a", "b", "a"])','Count occurrences by their printed text.',x=>{
+  const result=Object.create(null)
+  for (const v of items(x)) { const k=show(v); result[k]=(result[k]||0)+1 }
+  return result
+})
+const strings=add('Text')
+strings('upper(text)','upper("hello")','Change to capital letters.',x=>text(x).toUpperCase())
+strings('lower(text)','lower("MOON")','Change to lowercase.',x=>text(x).toLowerCase())
+strings('title(text)','title("red sky")','Capitalize the start of each word.',x=>text(x).toLowerCase().replace(/(^|\s)\p{L}/gu,s=>s.toUpperCase()))
+strings('trim(text)','trim(" hello ")','Remove spaces from both ends.',x=>text(x).trim())
+strings('split(text, separator)','split("a,b,c", ",")','Cut text at each separator.',(x,y)=>text(y)===''?sequence(text(x)):text(x).split(y))
+strings('join(list, separator)','join([1, 2], " + ")','Connect items with text.',(x,y)=>items(x).map(show).join(text(y)))
+strings('words(text)','words("blue   moon")','Split on whitespace.',x=>text(x).trim().split(/\s+/).filter(Boolean))
+strings('lines(text)','lines("one\\ntwo")','Split on line breaks.',x=>text(x).split(/\r\n?|\n/))
+strings('replace(text, old, new)','replace("tea time", "tea", "lunch")','Replace every literal match.',(x,a,b)=>text(x).split(text(a)).join(text(b)))
+strings('piece(text, start, amount)','piece("orange", 2, 3)','Read characters from position 1 or later.',(x,i,n)=>{
+  if(integer(i)<1) fail('Positions start at 1.')
+  return sequence(text(x)).slice(i-1,i-1+size(n)).join('')
+})
+strings('repeat_text(text, times)','repeat_text("*", 3)','Repeat a piece of text.',(x,n)=>{
+  if(text(x).length*size(n)>10000000) fail('Make the repeated text shorter.')
+  return x.repeat(n)
+})
+strings('pad(text, width)','pad("7", 3)','Add leading zeroes.',(x,n)=>{
+  if(size(n)>1000000) fail('Use a smaller width.')
+  return text(x).padStart(n,'0')
+})
+strings('slug(text)','slug("Blue Sky!")','Turn a title into a short filename stem.',x=>text(x).toLowerCase().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,''))
+const math=add('Numbers')
+const numeric=x=>items(x).map(number)
+const sum=x=>numeric(x).reduce((a,b)=>a+b,0)
+function sample(x) {if (!items(x).length) fail('Give me at least one number.'); return numeric(x)}
+math('sum(list)','sum([1, 2, 3])','Add up numbers.',sum)
+math('average(list)','average([5, 7])','Find the mean.',x=>sum(sample(x))/x.length)
+math('min(list)','min([7, 2, 10])','Find the smallest number.',x=>sample(x).reduce((a,b)=>Math.min(a,b)))
+math('max(list)','max([7, 2, 10])','Find the largest number.',x=>sample(x).reduce((a,b)=>Math.max(a,b)))
+math('median(list)','median([4, 7, 1, 9])','Find the middle, averaging the central pair if needed.',x=>{
+  const a=sample(x).sort((a,b)=>a-b), m=Math.floor(a.length/2)
+  return a.length%2?a[m]:(a[m-1]+a[m])/2
+})
+math('product(list)','product(range(1, 5))','Multiply numbers together.',x=>numeric(x).reduce((a,b)=>a*b,1))
+math('round(value)','round(3.7)','Round to the nearest whole number.',x=>Math.round(number(x)))
+math('floor(value)','floor(2.9)','Round down.',x=>Math.floor(number(x)))
+math('ceil(value)','ceil(1.1)','Round up.',x=>Math.ceil(number(x)))
+math('abs(value)','abs(-3)','Distance from zero.',x=>Math.abs(number(x)))
+math('sqrt(value)','sqrt(25)','Take a square root.',x=>Math.sqrt(number(x)))
+math('power(base, exponent)','power(2, 8)','Raise a number to a power.',(x,y)=>number(x)**number(y))
+math('clamp(value, low, high)','clamp(150, 0, 100)','Stay inside an inclusive interval.',(x,a,b)=>{
+  if(number(a)>number(b)) fail('The lower limit must come first.')
+  return Math.max(a,Math.min(b,number(x)))
+})
+math('fixed(value, places)','fixed(9.5, 2)','Format a number as text with decimal places.',(x,n)=>{
+  if(size(n)>100) fail('Use at most 100 decimal places.')
+  return number(x).toFixed(n)
+})
+math('random(low, high)','random(1, 6)','Pick an integer, including both limits.',(a,b)=>{
+  if(integer(a)>integer(b)) fail('The lower limit must come first.')
+  return a+Math.floor(Math.random()*(b-a+1))
+})
+const data=add('Data and files')
+data('type(value)','type([2])','Name the type of a value.',type)
+data('text(value)','text(123)','Turn a value into printable text.',show)
+data('number(value)','number("12.5")','Read a number from text.',x=>{
+  if (typeof x==='number') return x
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text(x).trim())) fail('I can’t read this as a number.')
+  return number(Number(x))
+})
+data('json(value)','json({ready: yes})','Encode a value as JSON.',x=>JSON.stringify(x))
+data('parse_json(text)','parse_json("[1, 2]")','Read a JSON value.',x=>{
+  text(x)
+  try {return JSON.parse(x,(_,v)=>typeof v==='number'?number(v):v)}
+  catch {fail('Check the JSON. Use double quotes for keys and text, and finite numbers.')}
+})
+data('csv(rows)','csv([{name: "Jo", points: 5}])','Write a CSV table with a header.',toCSV)
+data('parse_csv(text)','parse_csv("name,age\\nJo,12")','Read a CSV table. Cells start as text.',csv)
+data('today()','today()','Get today’s date in UTC.',()=>new Date().toISOString().slice(0,10))
+data('now()','now()','Get an ISO date and time in UTC.',()=>new Date().toISOString())
+data('read(path)','read("notes.txt")','Read UTF-8 text from the working folder.',(p,io)=>io.read(text(p)))
+data('exists(path)','exists("notes.txt")','Check whether a file exists.',(p,io)=>io.exists(text(p)))
+data('arguments()','arguments()','Get the list of command line arguments.',io=>io.args??[])
+
+module.exports={library,sortBy,compare,show,as,number,get,equal,contains,items,text,size,sequence}
+
+},
+"./runtime":function(module,require){
+'use strict'
+
+const {parse,fail,KindlyError}=require('./parser')
+const {library,sortBy,compare,show,as,number,get,equal,contains,items,text,size,sequence}=require('./library')
+const truth=x=>as(x,'boolean')
+
+function located(error,at) {
+  if (error instanceof KindlyError) {
+    error.at??=at
+    throw error
+  }
+  fail(error instanceof RangeError?'This expression is too large or nested too deeply.':error.message,at)
+}
+function operate(op,a,b) {
+  switch(op) {
+    case '=': return equal(a,b)
+    case '!=': return !equal(a,b)
+    case '>': return compare(a,b)>0
+    case '<': return compare(a,b)<0
+    case '<=': return compare(a,b)<=0
+    case '>=': return compare(a,b)>=0
+    case 'contains': return contains(a,b)
+    case 'starts with': return text(a).startsWith(text(b))
+    case 'ends with': return text(a).endsWith(text(b))
+    case '&': return show(a)+show(b)
+    case '+': return number(number(a)+number(b))
+    case '-': return number(number(a)-number(b))
+    case '*': return number(number(a)*number(b))
+    case '/': case '%':
+      if (number(b)===0) fail('You can’t divide by zero.')
+      return number(op==='/'?number(a)/b:number(a)%b)
+  }
+}
+function check(source,file,known=new Map()) {
+  const body=parse(source,file)
+  const functions=new Map(known), names=new Set()
+  for (const s of body) {
+    if (s.kind==='to') {
+      if (names.has(s.name) || library.has(s.name)) fail('There is already a function called '+s.name+'.',s.at)
+      names.add(s.name)
+      functions.set(s.name,s)
+    }
+  }
+  function visit(node) {
+    if (Array.isArray(node)) return node.forEach(visit)
+    if (!node || typeof node!=='object') return
+    if (node.kind==='call') {
+      const arity=library.get(node.name)?.count??functions.get(node.name)?.params.length
+      if (arity===undefined) fail('Unknown function “'+node.name+'”. Try kindly guide std.',node.at)
+      if (arity!==node.args.length) fail(node.name+' needs '+arity+' input(s). You gave '+node.args.length+'.',node.at)
+    }
+    for (const key in node) if (key!=='at') visit(node[key])
+  }
+  visit(body)
+  return {body,functions}
+}
+class Scope {
+  constructor(parent=null) { this.parent=parent; this.vars=new Map() }
+  read(k) {
+    if (this.vars.has(k)) return this.vars.get(k)
+    if (this.parent) return this.parent.read(k)
+    fail('I don’t know “'+k+'” yet. Try “set '+k+' to 1” or put text in quotes.')
+  }
+  set(k,v) { this.vars.set(k,v) }
+  bind(k,v,fn) {
+    const old=this.vars.get(k), had=this.vars.has(k)
+    this.set(k,v)
+    try { return fn() }
+    finally { if (had) this.set(k,old); else this.vars.delete(k) }
+  }
+}
+class Session {
+  constructor(io={},limit=10000000) {
+    this.global=new Scope()
+    this.functions=new Map()
+    this.limit=limit
+    this.io={say:console.log,...io}
+  }
+  tick(at) {
+    if (--this.left<0) fail('Step limit reached. Check that your loop eventually stops.',at)
+  }
+  eval(e,scope) {
+    const run=node=>this.eval(node,scope)
+    try {
+      switch(e.kind) {
+        case 'literal': return e.value
+        case 'variable': return scope.read(e.name)
+        case 'list': return e.items.map(run)
+        case 'record': return Object.fromEntries(e.items.map(([k,v])=>[k,run(v)]))
+        case 'get': return get(run(e.base),run(e.index))
+        case 'unary': return e.op==='-'?-number(run(e.arg)):!truth(run(e.arg))
+        case 'binary': {
+          const a=run(e.left)
+          if (e.op==='and') return truth(a) && truth(run(e.right))
+          if (e.op==='or') return truth(a) || truth(run(e.right))
+          return operate(e.op,a,run(e.right))
+        }
+        case 'call': {
+          const args=e.args.map(run), builtin=library.get(e.name)
+          if (builtin) {
+            const value=builtin.fn(...args,this.io)
+            return typeof value==='number'?number(value):value
+          }
+          const fn=this.functions.get(e.name)
+          if (fn.params.length!==args.length) fail('Check the number of inputs for '+e.name+'.')
+          if (this.depth>=200) fail('Too many nested calls. Check the stopping condition in '+e.name+'.')
+          const local=new Scope(this.global)
+          fn.params.forEach((k,i)=>local.set(k,args[i]))
+          this.depth++
+          try { return this.execute(fn.body,local)?.value??null }
+          finally { this.depth-- }
+        }
+      }
+    } catch (err) { located(err,e.at) }
+  }
+  execute(body,scope,echo=false) {
+    const run=e=>this.eval(e,scope)
+    for (const s of body) {
+      this.tick(s.at)
+      try {
+        switch(s.kind) {
+          case 'to': case 'test': break
+          case 'say': this.io.say(s.args.map(run).map(show).join(' ')); break
+          case 'expression': {
+            const value=run(s.value)
+            if (echo && value!==null) this.io.say(show(value))
+            break
+          }
+          case 'set': scope.set(s.name,run(s.value)); break
+          case 'ask': {
+            if (!this.io.ask) fail('This runner has no keyboard input.')
+            scope.set(s.name,this.io.ask(show(run(s.value))))
+            break
+          }
+          case 'write': case 'append': {
+            if (!this.io.write) fail('This runner has no file storage.')
+            this.io.write(text(run(s.path)),show(run(s.value)),s.kind==='append')
+            break
+          }
+          case 'add': {
+            const old=scope.read(s.name), value=run(s.value)
+            scope.set(s.name,Array.isArray(old)?[...old,value]:operate('+',old,value))
+            break
+          }
+          case 'sort': scope.set(s.name,sortBy(scope.read(s.name),s.keys)); break
+          case 'keep': case 'map': {
+            const input=items(scope.read(s.name)), local=new Scope(scope)
+            const value=input[s.kind==='keep'?'filter':'map']((item,i)=>{
+              this.tick(s.at)
+              local.set('it',item)
+              local.set('index',i+1)
+              const v=this.eval(s.value,local)
+              return s.kind==='keep'?truth(v):v
+            })
+            scope.set(s.name,value)
+            break
+          }
+          case 'expect': if (!truth(run(s.value))) fail('This expectation was false.'); break
+          case 'if': {
+            const flow=this.execute(truth(run(s.value))?s.body:s.other||[],scope)
+            if (flow) return flow
+            break
+          }
+          case 'for': case 'repeat': case 'while': {
+            const seq=s.kind==='for'?sequence(run(s.value)):null
+            const count=seq?seq.length:s.kind==='repeat'?size(run(s.value)):Infinity
+            for(let i=0;i<count;i++) {
+              this.tick(s.at)
+              if (s.kind==='while' && !truth(run(s.value))) break
+              const step=()=>this.execute(s.body,scope)
+              const flow=s.kind==='while'?step():scope.bind(s.name||'index',seq?seq[i]:i+1,step)
+              if (flow?.kind==='break') break
+              if (flow?.kind==='return') return flow
+            }
+            break
+          }
+          case 'break': case 'continue': return {kind:s.kind}
+          case 'return': return {kind:'return',value:run(s.value)}
+        }
+      } catch(err) { located(err,s.at) }
+    }
+  }
+  run(source,file='<input>',echo=false) {
+    const program=check(source,file,this.functions)
+    this.functions=program.functions
+    this.depth=0
+    this.left=this.limit
+    this.execute(program.body,this.global,echo)
+  }
+  tests(source,file='<input>') {
+    const {body,functions}=check(source,file)
+    return body.filter(s=>s.kind==='test').map(test=>{
+      const session=new Session(this.io,this.limit)
+      session.functions=functions
+      session.left=session.limit
+      session.depth=0
+      try {
+        session.execute(test.body,session.global)
+        return {name:test.name,passed:true}
+      } catch(error) {return {name:test.name,passed:false,error}}
+    })
+  }
+}
+
+module.exports={Session,check,KindlyError,library,show}
+
+}
+},cache=new Map();
+function load(key){
+if(!cache.has(key)){const m={exports:{}};modules[key](m,load);cache.set(key,m.exports)}
+return cache.get(key)}
+return load})()
+</script>
+<script>const recipes=[{"name":"leaderboard","title":"Rank players","category":"Sorting","note":"Break ties by name and show the top three.","code":"set players to [\n  {name: \"Kai\", score: 82},\n  {name: \"Nora\", score: 96},\n  {name: \"Ada\", score: 96},\n  {name: \"Sam\", score: 74}\n]\n\nsort players by score descending then by name\n\nsay \"Top three\"\nset rank to 0\nfor each player in take(players, 3)\n  add 1 to rank\n  say rank & \".\", player.name, \"·\", player.score\nend"},{"name":"shopping","title":"Clean a shopping list","category":"Sorting","note":"Remove blanks and repeated items before sorting.","code":"set cart to [\" Pear \", \"apple\", \"\", \"PEAR\", \"mint\"]\nmap cart to lower(trim(it))\nkeep cart where it is not \"\"\nset cart to unique(cart)\nsort cart\nsay join(cart, \", \")"},{"name":"teams","title":"Group teams","category":"Sorting","note":"Find the highest scorer in each team.","code":"set people to [\n  {name: \"Leo\", team: \"Pear\", points: 12},\n  {name: \"Maya\", team: \"Plum\", points: 14},\n  {name: \"An\", team: \"Pear\", points: 20}\n]\nset teams to group(people, \"team\")\nfor each team in sorted(keys(teams))\n  set winner to first(ranked(teams[team], \"points\"))\n  say team & \":\", winner.name\nend"},{"name":"deadlines","title":"Plan a work queue","category":"Sorting","note":"Bring urgent jobs forward and break ties by date.","code":"set tasks to [\n  {task: \"Post flyers\", priority: 1, due: \"2027-01-03\"},\n  {task: \"Book room\", priority: 2, due: \"2027-01-02\"},\n  {task: \"Order lunch\", priority: 2, due: \"2027-01-05\"}\n]\nsort tasks by priority descending then by due\nfor each job in tasks\n  say job.due, job.task\nend"},{"name":"filenames","title":"Put filenames in order","category":"Sorting","note":"Compare digit groups by value.","code":"set photos to [\"lake10.jpg\", \"Lake2.jpg\", \"lake1.jpg\"]\nsort photos\nfor each photo in photos\n  say photo\nend"},{"name":"csv_sort","title":"Sort a spreadsheet","category":"Sorting","note":"Turn CSV text into numeric records and export a sorted table.","code":"set rows to parse_csv(\"name,price\\nTea,12\\nCoffee,3\\nMilk,2\")\nmap rows to put(it, \"price\", number(it.price))\nsort rows by price\nsay csv(rows)"},{"name":"numbers","title":"Sort numbers","category":"Sorting","note":"Compare smallest first and highest first.","code":"set scores to [4, 20, 1, 20, 9]\nsort scores smallest first\nsay scores\nsort scores highest first\nsay scores\nsay \"Top two distinct scores\", take(unique(scores), 2)"},{"name":"by_length","title":"Sort words by length","category":"Sorting","note":"Make a custom key, then use the normal sorter.","code":"set labels to [\"walnut\", \"fig\", \"peach\", \"lime\", \"pear\"]\nmap labels to {word: it, length: count(it)}\nsort labels by length then by word\nsay column(labels, \"word\")"},{"name":"greet","title":"Ask a question","category":"Basics","note":"Use an answer from the keyboard.","code":"ask \"What is your name?\" into name\nif trim(name) is \"\"\n  say \"Welcome, friend!\"\nelse\n  say \"Welcome,\", title(trim(name))\nend"},{"name":"functions","title":"Convert temperatures","category":"Basics","note":"Define a function and test it at two known points.","code":"to fahrenheit(celsius)\n  give back celsius * 9 / 5 plus 32\nend\n\nsay fahrenheit(20), \"°F\"\n\ntest \"freezing point\"\n  expect fahrenheit(0) is 32\nend\ntest \"boiling point\"\n  expect fahrenheit(100) is 212\nend"},{"name":"countdown","title":"Count down","category":"Basics","note":"Count backwards and stop at zero.","code":"set remaining to 5\nwhile remaining is greater than 0\n  say remaining\n  set remaining to remaining minus 1\nend\nsay \"Launch!\""},{"name":"fizzbuzz","title":"Label multiples","category":"Basics","note":"Combine conditions inside a loop.","code":"for each n in range(1, 30)\n  set label to \"\"\n  if n modulo 3 is 0\n    set label to \"Fizz\"\n  end\n  if n modulo 5 is 0\n    set label to label & \"Buzz\"\n  end\n  if label is \"\"\n    say n\n  else\n    say label\n  end\nend"},{"name":"multiples","title":"Make a times table","category":"Basics","note":"Build a multiplication table with repeat.","code":"set factor to 7\nrepeat 10 times\n  say index, \"×\", factor, \"=\", index * factor\nend"},{"name":"hello","title":"Say hello","category":"Basics","note":"Use a name in a greeting.","code":"set name to \"Mina\"\nsay \"Hello, \" & name & \"!\"\nsay \"Today is\", today()"},{"name":"palindrome","title":"Check a palindrome","category":"Text","note":"Ignore spaces, punctuation and letter case.","code":"to palindrome(phrase)\n  set clean to replace(lower(phrase), \"!\", \"\")\n  set clean to join(words(clean), \"\")\n  return clean is reverse(clean)\nend\nsay palindrome(\"Never odd or even!\")\ntest \"a non-match\"\n  expect not palindrome(\"home\")\nend"},{"name":"word_count","title":"Count words","category":"Text","note":"Convert a tally into a ranked list.","code":"set message to \"Rain rain go away come again another day\"\nset counts to tally(words(lower(message)))\nset rows to keys(counts)\nmap rows to {word: it, hits: counts[it]}\nsort rows by hits descending then by word\nfor each row in rows\n  say row.word, repeat_text(\"*\", row.hits)\nend"},{"name":"initials","title":"Make initials","category":"Text","note":"Split a full name and collect the first letters.","code":"set parts to words(\"Amara Jo Lee\")\nmap parts to upper(first(it))\nsay join(parts, \".\") & \".\""},{"name":"slugs","title":"Name a batch of files","category":"Text","note":"Turn titles into numbered filenames.","code":"set titles to [\"First Light\", \"A rainy day\", \"Starlight!\"]\nmap titles to pad(text(index), 2) & \"-\" & slug(it) & \".txt\"\nsay join(titles, \"\\n\")"},{"name":"search","title":"Search notes","category":"Text","note":"Match a phrase without worrying about capitals.","code":"set notes to [\"Buy tea\", \"Plan team trip\", \"Clean desk\"]\nset query to \"TEA\"\nkeep notes where lower(it) contains lower(query)\nsay notes"},{"name":"budget","title":"Check a budget","category":"Tools","note":"Sum costs by category.","code":"set expenses to [{kind: \"food\", amount: 20}, {kind: \"travel\", amount: 9}, {kind: \"food\", amount: 8}]\nset groups to group(expenses, \"kind\")\nfor each kind in keys(groups)\n  say kind, sum(column(groups[kind], \"amount\"))\nend\nsay \"Remaining\", 100 minus sum(column(expenses, \"amount\"))"},{"name":"chart","title":"Draw a bar chart","category":"Tools","note":"Count votes and display one block per vote.","code":"set votes to tally(words(\"red blue blue green red blue\"))\nfor each color in sorted(keys(votes))\n  say color, repeat_text(\"■\", votes[color])\nend"},{"name":"receipt","title":"Make a receipt","category":"Tools","note":"Multiply prices by quantities, then total the cart.","code":"set cart to [{item: \"Pencil\", price: 1.5, qty: 4}, {item: \"Book\", price: 8, qty: 2}]\nset total to 0\nfor each line in cart\n  set cost to line.price * line.qty\n  say line.item, \"$\" & fixed(cost, 2)\n  add cost to total\nend\nsay \"Total $\" & fixed(total, 2)"},{"name":"journal","title":"Save a journal","category":"Tools","note":"Append a dated line to kindly-journal.txt in the working folder.","code":"ask \"Write a note\" into note\nappend today() & \"  \" & note & \"\\n\" to \"kindly-journal.txt\"\nsay read(\"kindly-journal.txt\")"},{"name":"sort_file","title":"Sort a text file","category":"Tools","note":"If kindly-input.txt exists, sort its lines into a new file.","code":"if exists(\"kindly-input.txt\")\n  set rows to lines(read(\"kindly-input.txt\"))\n  keep rows where trim(it) is not \"\"\n  sort rows\n  if exists(\"kindly-sorted.txt\")\n    say \"Move kindly-sorted.txt first.\"\n  else\n    write join(rows, \"\\n\") to \"kindly-sorted.txt\"\n    say \"Saved\", count(rows), \"rows.\"\n  end\nelse\n  say \"Create kindly-input.txt with one item per line.\"\nend"},{"name":"bill","title":"Split a bill","category":"Tools","note":"Add a tip, split the total and format the amount.","code":"set meals to [12, 15.50, 19]\nset tip to 0.20\nset share to sum(meals) * (1 plus tip) / count(meals)\nsay \"Each person pays $\" & fixed(share, 2)"},{"name":"inventory","title":"Track low stock","category":"Tools","note":"Find products below the reorder level.","code":"set stock to [{item: \"Oats\", units: 7}, {item: \"Tea\", units: 2}, {item: \"Rice\", units: 3}]\nkeep stock where it.units is less than 5\nsort stock by units\nfor each row in stock\n  say \"Buy\", 10 minus row.units, \"of\", row.item\nend"},{"name":"data_json","title":"Update JSON","category":"Tools","note":"Decode data and add a field.","code":"set person to parse_json('{\"name\":\"Milo\",\"books\":3}')\nset person to put(person, \"books\", person.books plus 1)\nsay json(person)"},{"name":"primes","title":"Find prime numbers","category":"Numbers","note":"Stop as soon as a divisor is found.","code":"to prime(n)\n  if n is less than 2\n    return false\n  end\n  set d to 2\n  while d * d <= n\n    if n modulo d is 0\n      return false\n    end\n    add 1 to d\n  end\n  return true\nend\n\nset candidates to range(1, 100)\nkeep candidates where prime(it)\nsay candidates\n\ntest \"two is prime\"\n  expect prime(2)\n  expect not prime(4)\nend"},{"name":"fibonacci","title":"Grow a sequence","category":"Numbers","note":"Extend a list from the previous two numbers.","code":"set values_so_far to [0, 1]\nrepeat 10 times\n  set n to count(values_so_far)\n  add values_so_far[n] + values_so_far[n - 1] to values_so_far\nend\nsay values_so_far"},{"name":"stats","title":"Summarize scores","category":"Numbers","note":"Calculate a mean, median and spread.","code":"set scores to [10, 12, 14, 14, 100]\nsay \"Mean\", average(scores)\nsay \"Median\", median(scores)\nsay \"Spread\", max(scores) minus min(scores)"},{"name":"quiz","title":"Make a quiz","category":"Play","note":"Ask two questions and count correct answers.","code":"set quiz to [{q: \"Capital of Italy?\", a: \"rome\"}, {q: \"Three plus four?\", a: \"7\"}]\nset score to 0\nfor each card in quiz\n  ask card.q into reply\n  if lower(trim(reply)) is card.a\n    add 1 to score\n  else\n    say \"Answer:\", card.a\n  end\nend\nsay score, \"out of\", count(quiz)"},{"name":"teams_random","title":"Make random pairs","category":"Play","note":"Shuffle names and split into pairs.","code":"set people to [\"Rose\", \"Leo\", \"Eli\", \"Ann\", \"Bea\", \"Kim\"]\nfor each pair in chunks(shuffle(people), 2)\n  say join(pair, \" & \")\nend"},{"name":"pyramid","title":"Print a pyramid","category":"Play","note":"Use the repeat counter to draw text art.","code":"set rows to 6\nrepeat rows times\n  set space to repeat_text(\" \", rows minus index)\n  say space & repeat_text(\"*\", 2 * index minus 1)\nend"},{"name":"dice","title":"Roll dice","category":"Play","note":"Simulate 100 rolls and count each face.","code":"set rolls to range(1, 100)\nmap rolls to random(1, 6)\nset counts to tally(rolls)\nfor each face in range(1, 6)\n  say face, repeat_text(\"•\", lookup(counts, text(face), 0))\nend"}], guides={"Start":"# Your first program\n\nIn Kindly Studio, choose New file. In a terminal, type `kindly` and press Enter. Type these three lines, pressing Enter after each one. In Studio, click Run once at the end.\n\n```kindly\nset scores to [14, 3, 27, 9]\nsort scores highest first\nsay scores\n```\n\nYou should see `[27,14,9,3]`. Change 3 to 30 and run the lines again. Notice how the largest number moves to the front.\n\n## What happened?\n\n`set` gives a value a name. A list uses square brackets and commas. `sort` puts that list in order. `say` prints a result. Text needs quotes, numbers do not.\n\n```kindly\nset names to [\"Ari\", \"Jo\", \"Mia\"]\nfor each name in names\n  say \"Hello,\", name\nend\n```\n\nIndent the lines you want to repeat so they are easy to see. The word `end` tells Kindly where to stop repeating.\n\n## Save a file\n\nIn Studio, Save downloads the code as a .kindly file. Open loads it back. In the command-line terminal, `.save hello.kindly` saves your successful commands to a new file. Type `.exit` to leave. Run the saved file from your usual system shell with `kindly hello.kindly`.\n\n## Try an experiment\n\nIn the cookbook, open Rank players. Change Kai’s score to 100. Run it. Who is first now? Try `say players[1].name` in the terminal after running the program.\n\nKindly understands a set of English instructions. Spelling matters. `sort names` works. A free-form request such as “please tidy my contacts” needs to be broken into instructions. For more examples, use `kindly examples` or the Studio cookbook.\n","Sorting":"# Sorting, searching and grouping\n\n## Smallest or largest first\n\n```kindly\nset costs to [12, 9, 2, 19, 2]\nset ordered to sorted(costs)\nsay ordered\nsort costs highest first\nsay take(costs, 3)\n```\n\n`sorted(costs)` returns a copy in ascending order. `sort costs` replaces the named value. Existing copies stay unchanged. Ascending, lowest first and smallest first mean the same thing. Descending, highest first and largest first also mean the same thing.\n\n## Sorting records\n\nA record has named fields. Choose a field after `by`. Use `then by` to resolve ties. This example puts the highest score first, then the earliest name among tied players.\n\n```kindly\nset players to [\n  {name: \"Zed\", score: 8},\n  {name: \"Mia\", score: 9},\n  {name: \"Ari\", score: 9}\n]\nsort players by score descending then by name\nsay column(players, \"name\")\n```\n\nThe result is `[\"Ari\",\"Mia\",\"Zed\"]`. If every key ties, the earlier row stays first. For a heading with spaces, write `sort players by \"First name\"`. Names of fields match the original capitalization.\n\n## Keep, transform and group\n\n```kindly\nset purchases to [\n  {shop: \"Market\", amount: 25},\n  {shop: \"Cafe\", amount: 4},\n  {shop: \"Market\", amount: 7}\n]\nkeep purchases where it.amount is at least 5\nset groups to group(purchases, \"shop\")\nfor each shop in keys(groups)\n  say shop, sum(column(groups[shop], \"amount\"))\nend\n```\n\n`it` is the current item in keep and map. `index` is its position, starting at 1. Use `map purchases to it.amount` to replace each record with its amount. Use `unique` to remove repeats or `tally` to count them.\n\n## Predictable order\n\nText uses English ordering that ignores case and accents for sorting, with digit runs compared naturally. So file2 comes before file10. Equality still compares exact text. Use numbers for decimal, negative or currency amounts. A sort key must be present in every row. It must contain only numbers or only text.\n\nCSV cells begin as text. To convert a points column use `map rows to put(it, \"points\", number(it.points))`. To choose a default for an absent key use `lookup(it, \"points\", 0)`. If a sort fails, the original list stays intact.\n","Language":"# Language manual\n\n## The shape of a program\n\nPut one instruction per line. Use # for a comment. A line may continue inside parentheses, square brackets or braces in a file. Finish each block with `end`. Indentation is for readers. Keywords, variables and functions ignore case. Field names and text preserve case. Names begin with a letter or underscore and can include digits. Avoid instruction words as names at the beginning of a line.\n\n## Values and expressions\n\n```kindly\nset person to {name: \"Lin\", age: 19, hobbies: [\"music\", \"art\"]}\nlet greeting be \"Hi \" & person.name\nsay greeting\nsay person.hobbies[1]\nsay person[\"age\"] plus 1\n```\n\nValues can be numbers, text, lists, records, booleans (yes, no, true, false) or nothing. Numbers use double precision. For exact integer calculations stay within ±9,007,199,254,740,991. Use single or double quotes for text. Use \\n for a newline, \\t for a tab and \\\\ for a backslash. Text positions count Unicode code points. Positions begin at 1.\n\n`set x to value` and `let x be value` assign a name. `add 1 to x` increases a number. `add value to items` adds one list item. Changing a name leaves earlier copies alone. `put(record, \"field\", value)` returns an updated record.\n\n`say` separates values with spaces. Use `&` to join without a space. Use commas between function inputs. Parentheses group calculations. From tightest to loosest, operators are unary minus, multiplication and division, addition and subtraction, joining, comparisons, not, and, or.\n\nUse `+` or `plus`, `-` or `minus`, `*` or `multiplied by`, `/` or `divided by`, and `%` or `modulo`. A remainder keeps the sign of the left number.\n\n## Decisions\n\n```kindly\nset age to 21\nif age is at least 18 and age is less than 65\n  say \"Standard ticket\"\nelse\n  say \"Reduced ticket\"\nend\n```\n\nCompare with `is`, `is not`, `is greater than`, `is less than`, `is at most` or `is at least`. The signs =, !=, >, <, <= and >= work too. Use `contains` for text, list items or record keys. Text supports `starts with` and `ends with`. Conditions must produce a boolean. Equality compares contents, including nested values. Combine comparisons using and, or and not. The right side of and or or runs only when needed.\n\n## Loops\n\n```kindly\nset total to 0\nfor each n in range(1, 5)\n  if n is 3\n    continue\n  end\n  add n to total\nend\nrepeat 2 times\n  say index, total\nend\nwhile total > 0\n  add -1 to total\n  if total is 5\n    break\n  end\nend\n```\n\n`for each` accepts lists and text. `repeat` counts up from 1 using index. The loop name returns to its previous value afterwards. Other assignments survive loops and decisions. `break` exits the nearest loop. `continue` skips to the next turn.\n\n## Functions\n\n```kindly\nto discount(price, percent)\n  return price * (1 - percent / 100)\nend\nsay discount(80, 25)\n```\n\nDefine functions outside other blocks. `give back` means return. A function without a return gives nothing. Functions may read global names. Assignments inside functions are local. Functions can call each other, including recursively. A program may call a function before its definition. All calls use parentheses.\n\nThere is a limit of 200 nested calls. The terminal allows ten million statement and loop steps per run. Studio allows 300,000. These limits catch many accidental loops. Individual operations can still consume significant time or memory.\n","Files":"# Input, output and files\n\n## Ask a question\n\n```kindly\nask \"How many tickets?\" into reply\nset tickets to number(reply)\nsay \"The cost is\", tickets * 8\n```\n\nAn answer is text. Convert it with `number` before calculating. For a script launched as `kindly run main.kindly -- red blue`, `arguments()` returns [\"red\",\"blue\"].\n\n## Store some text\n\n```kindly\nif not exists(\"kindly-notes.txt\")\n  write \"Notes\\n\" to \"kindly-notes.txt\"\nend\nappend \"Buy tea\\n\" to \"kindly-notes.txt\"\nsay read(\"kindly-notes.txt\")\n```\n\nIn the CLI these operations use UTF-8 files in the folder where you started Kindly. Use relative paths in existing folders. Absolute paths, parent traversal and symbolic links are rejected. `write` replaces a file. `append` adds to the end. Neither adds a newline automatically. Only run code you trust. Use a separate folder for experiments. Kindly is not a security sandbox.\n\nIn Studio, program files live in memory for the current tab. Closing or reloading clears them. `.files` lists their names. The Open and Save buttons work with script source on your computer.\n\n## Sort a CSV file\n\nCreate scores.csv containing a header line `name,points` followed by lines such as `Mia,21` and `Jo,9`. Put it in the working folder and run this script there.\n\n```kindly\nset rows to parse_csv(read(\"scores.csv\"))\nmap rows to put(it, \"points\", number(it.points))\nsort rows by points descending then by name\nsay csv(rows)\n```\n\nTo save the table, use `write csv(rows) to \"ranked.csv\"`. CSV requires distinct, nonempty column headings and equally wide rows. Quotes, commas and newlines inside cells are supported. For nested data use `json(rows)` and `parse_json`. Opening untrusted CSV data in spreadsheet software can evaluate formulas. Treat such data with care.\n","Testing":"# Check, test and build\n\n## Catch mistakes early\n\nUse `kindly check main.kindly` to parse the whole file and verify block boundaries, function names and argument counts without running code. Variable values, missing fields, types and file access are checked when the relevant line runs. An error includes the filename, line, column and a pointer.\n\n## Keep a working example\n\n```kindly\nto top_two(scores)\n  sort scores descending\n  return take(scores, 2)\nend\n\ntest \"numbers stay in numeric order\"\n  expect top_two([9, 20, 4]) is [20, 9]\nend\n\ntest \"short list\"\n  expect top_two([2]) is [2]\nend\n\nsay top_two([4, 13, 5])\n```\n\nRun `kindly test main.kindly` or use Test in Studio. Only test blocks run. Each has fresh variables and access to the file’s function definitions. Put sample inputs inside the test. Disk files and other external effects are shared. A false expectation ends that test and the runner continues with the next one.\n\n`kindly run` skips tests. `kindly test` exits with a failure code when a test fails or no tests are found.\n\n## Share a script\n\n`kindly build main.kindly -o results.cjs` packages your source and the interpreter together. Run `node results.cjs`. The recipient needs Node.js 18 or later. They can read the source. Include any data files separately. An existing output file is left alone.\n","Terminal":"# The Kindly terminal\n\nRun `kindly` at a system prompt. Type `say \"Hi\"` or enter an expression like `2 plus 3`. The terminal remembers your variables and functions. When you start a block the prompt changes to three dots until you type `end`. Keep each bracketed expression on one line in the terminal. Use the file editor for long lists and records.\n\n## Terminal commands\n\n`.help` shows a quick reminder.\n\n`.vars` shows variables and their values. `.reset` forgets them and clears session history.\n\n`.guide sorting` opens the sorting chapter. `.guide std` shows the library. `.guide median` shows one example.\n\n`.examples` lists programs. `.example leaderboard` prints one.\n\n`.save ideas.kindly` writes successful entries to a new script. Use `say` to print results you want to see in a saved file. Bare expressions echo only in the terminal or eval.\n\n`.load ideas.kindly` runs a script in your current session.\n\n`.cancel` abandons an unfinished block. `.exit` leaves Kindly.\n\n## Studio\n\nRun starts a fresh session for the editor. The terminal underneath the output accepts single instructions using the variables from that run. Use the up and down arrows for previous entries. Type `.help` for Studio commands. Put loops and other blocks in the editor.\n\n## If you get stuck\n\n“Unknown function” means the name is misspelled or you need a `to` block. “I don’t know” often means a word needs quotes. For a missing field, check capitals with `keys`. For positions outside a list, check `count` first. A step limit often means a while condition never became false.\n"};</script>
+<script>'use strict'
+const {Session,check,library}=kindlyLoad('./runtime')
+const $=id=>document.getElementById(id)
+const source=$('source'), log=$('log'), command=$('command')
+const make=(tag,value,cls='')=>{
+  const el=document.createElement(tag)
+  el.textContent=value
+  el.className=cls
+  return el
+}
+let current='', file='', dirty=false, counter=0, session, prior=[], pos=0
+const files=new Map()
+function status(message,cls='') {
+  $('status').textContent=message
+  $('status').className=cls
+}
+function clear() {log.replaceChildren();counter=0}
+function print(s,cls='') {
+  if(++counter>2000) {
+    if(counter===2001) log.append(make('div','Output limited to 2,000 lines. Clear to continue.','info'))
+    return
+  }
+  log.append(make('div',s.length>30000?s.slice(0,30000)+'…':s||'\u00a0',cls))
+  log.scrollTop=log.scrollHeight
+}
+const io={
+  say:print,
+  ask(question) {
+    const answer=window.prompt(question)
+    if(answer===null) throw Error('Input canceled.')
+    print(question+' '+answer,'cmd')
+    return answer
+  },
+  read(k) {if(!files.has(k)) throw Error('No file named '+k+' in this tab.');return files.get(k)},
+  exists:k=>files.has(k),
+  write(k,v,append) { files.set(k,(append?files.get(k)||'':'')+v) }
+}
+function problem(e) {
+  print(e.explain?.()||e.message,'err')
+  status(e.at?'Check line '+e.at.line:'Check output','bad')
+}
+function run(test=false) {
+  clear()
+  session=new Session(io,300000)
+  const start=performance.now()
+  try {
+    if(test) {
+      const results=session.tests(source.value,file)
+      if(!results.length) {
+        print('Add a test block to this file.\n\ntest "adding"\n  expect 2 plus 2 is 4\nend','info')
+        status('No tests')
+        return
+      }
+      for(const t of results) {
+        print((t.passed?'✓ ':'× ')+t.name,t.passed?'cmd':'err')
+        if(!t.passed) print(t.error.explain?.()||t.error.message,'err')
+      }
+      const n=results.filter(t=>t.passed).length
+      status(n+' of '+results.length+' passed',n===results.length?'ok':'bad')
+    } else {
+      session.run(source.value,file)
+      if(!counter) print('Finished. Use say to show a result.','info')
+      status('✓  Finished in '+Math.max(1,Math.round(performance.now()-start))+' ms','ok')
+    }
+  } catch(e) {problem(e)}
+}
+function terminal(input) {
+  const v=input.trim()
+  if(!v) return
+  prior.push(v); pos=prior.length
+  print('› '+v,'cmd')
+  if(v==='.clear') return clear()
+  if(v==='.help') return print('Try a line like say 3 plus 4, or type a variable name.\n.vars  ·  .files  ·  .clear  ·  .run  ·  .guide\nUse the editor for blocks.','info')
+  if(v==='.guide') return manual()
+  if(v==='.files') return print([...files.keys()].join('\n')||'No files in this tab.','info')
+  if(v==='.vars') return print([...session.global.vars.keys()].join(', ')||'No variables yet.','info')
+  if(v==='.run') return run()
+  try {session.run(v,'terminal',true);status('✓  Ready','ok')}
+  catch(e) { problem(e) }
+}
+const keywords=new Set('set let be to say print show if then else end sort by descending ascending highest lowest largest smallest first keep where map for each in while repeat times return give back add is not greater less than at least most and or plus minus divided multiplied modulo yes no true false nothing ask into test expect append write break continue contains starts ends with'.split(' '))
+function highlight() {
+  const s=source.value
+  $('numbers').textContent=Array.from({length:s.split('\n').length},(_,i)=>i+1).join('\n')
+  const fragments=document.createDocumentFragment()
+  const regex=/#.*|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|[\p{L}_][\p{L}\p{M}\d_]*|\d+(?:\.\d+)?/gu
+  let last=0
+  for(const match of s.matchAll(regex)) {
+    const w=match[0], start=match.index
+    fragments.append(s.slice(last,start))
+    const cls=w[0]==='#'?'comment':/^["']/.test(w)?'str':/^\d/.test(w)?'num':
+      s[start+w.length]==='('?'fn':keywords.has(w.toLowerCase())?'kw':''
+    fragments.append(cls?make('span',w,cls):w)
+    last=start+w.length
+  }
+  fragments.append(s.slice(last)+'\n')
+  $('color').replaceChildren(fragments)
+  $('filename').textContent=file+(dirty?' •':'')
+  sync()
+}
+function sync() {
+  $('color').style.transform='translate('+-source.scrollLeft+'px,'+-source.scrollTop+'px)'
+  $('numbers').style.transform='translateY('+-source.scrollTop+'px)'
+  const part=source.value.slice(0,source.selectionStart)
+  $('cursor').textContent='Ln '+part.split('\n').length+'   Col '+(part.length-part.lastIndexOf('\n'))
+}
+function mayReplace(){return !dirty || confirm('Discard changes to '+file+'? Save first to keep a copy.')}
+function load(name,code,title,note,category,key='') {
+  file=name;current=key;dirty=false
+  $('title').textContent=title
+  $('note').textContent=note
+  $('category').textContent=category
+  source.value=code
+  source.setSelectionRange(0,0)
+  source.scrollTop=source.scrollLeft=0
+  highlight();clear()
+  session=new Session(io,300000)
+  status('Ready')
+  $('side').classList.remove('open')
+  render()
+}
+function recipe(p) {
+  if(mayReplace()) load(p.name+'.kindly',p.code,p.title,p.note,p.category,p.name)
+}
+function render() {
+  const q=$('filter').value.trim().toLowerCase()
+  const list=$('list')
+  list.replaceChildren()
+  let count=0, section=''
+  for (const p of recipes) {
+    if(![p.name,p.title,p.category,p.note].join(' ').toLowerCase().includes(q)) continue
+    if(section!==p.category) list.append(make('h3',section=p.category))
+    const b=make('button',p.title)
+    b.setAttribute('aria-current',current===p.name)
+    b.onclick=()=>recipe(p)
+    list.append(b)
+    count++
+  }
+  if(!count) list.append(make('p','No matches. Try “sort”.'))
+  $('total').textContent=count
+}
+function manual(topic='Start') {
+  const page=$('page'), topics=$('topics')
+  topics.replaceChildren();page.replaceChildren()
+  for(const name of [...Object.keys(guides),'Library']) {
+    const b=make('button',name,topic===name?'active':'')
+    b.onclick=()=>manual(name)
+    topics.append(b)
+  }
+  if(topic==='Library') {
+    let group=''
+    for(const f of library.values()) {
+      if(group!==f.group) page.append(make('h2',group=f.group))
+      page.append(make('h3',f.signature),make('p',f.description),make('pre','say '+f.example))
+    }
+  } else {
+    guides[topic].split(/^\x60\x60\x60\w*\s*$/gm).forEach((text,i)=>{
+      if(i%2) page.append(make('pre',text.trim()))
+      else for(const row of text.trim().split('\n')) if(row.trim())
+        page.append(make(row.startsWith('#')?'h2':'p',row.replace(/^#+ /,'').replaceAll('\x60','')))
+    })
+  }
+  page.scrollTop=0
+  if(!$('manual').open) $('manual').showModal()
+}
+$('guide').onclick=()=>manual()
+$('close').onclick=()=>$('manual').close()
+$('filter').oninput=render
+$('new').onclick=()=>{
+  if(mayReplace()) {load('main.kindly','','New program','Start with say "Hello!" and press Run.','Workspace');source.focus()}
+}
+$('open').onclick=()=>{if(mayReplace()) $('filepick').click()}
+$('filepick').onchange=async e=>{
+  const f=e.target.files[0]
+  if(!f) return
+  e.target.value=''
+  if(f.size>500000) return alert('Choose a script under 500 KB.')
+  load(f.name,await f.text(),f.name,'Press Run when you’re ready.','Local file')
+}
+$('savefile').onclick=()=>{
+  const a=make('a','')
+  a.href=URL.createObjectURL(new Blob([source.value],{type:'text/plain;charset=utf-8'}))
+  a.download=file.endsWith('.kindly')?file:file+'.kindly'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  dirty=false;highlight()
+}
+$('run').onclick=()=>run()
+$('tests').onclick=()=>run(true)
+$('clear').onclick=clear
+$('help').onclick=()=>terminal('.help')
+$('prompt').onsubmit=e=>{e.preventDefault();terminal(command.value);command.value=''}
+command.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  pos=Math.max(0,Math.min(prior.length,pos+(e.key==='ArrowUp'?-1:1)))
+  command.value=prior[pos]||''
+}
+source.oninput=()=>{dirty=true;highlight();status('Edited')}
+source.onscroll=sync
+source.onkeydown=e=>{
+  if(e.key==='Tab') {
+    e.preventDefault()
+    source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end')
+    source.oninput()
+  }
+}
+document.addEventListener('selectionchange',sync)
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') $('side').classList.remove('open')
+  if(!$('manual').open && (e.metaKey||e.ctrlKey) && e.key==='Enter') {e.preventDefault();run()}
+})
+$('recipes').onclick=()=>$('side').classList.toggle('open')
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#side,#recipes')) $('side').classList.remove('open')
+})
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+recipe(recipes.find(p=>p.name==='leaderboard'))
+run()
+</script>
+</body></html>

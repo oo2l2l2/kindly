@@ -1,0 +1,11 @@
+# Sorting | Plan a work queue
+# Bring urgent jobs forward and break ties by date.
+set tasks to [
+  {task: "Post flyers", priority: 1, due: "2027-01-03"},
+  {task: "Book room", priority: 2, due: "2027-01-02"},
+  {task: "Order lunch", priority: 2, due: "2027-01-05"}
+]
+sort tasks by priority descending then by due
+for each job in tasks
+  say job.due, job.task
+end

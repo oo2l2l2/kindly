@@ -1,0 +1,5 @@
+# Tools | Save a journal
+# Append a dated line to kindly-journal.txt in the working folder.
+ask "Write a note" into note
+append today() & "  " & note & "\n" to "kindly-journal.txt"
+say read("kindly-journal.txt")

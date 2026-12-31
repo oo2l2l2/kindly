@@ -1,0 +1,7 @@
+# Play | Print a pyramid
+# Use the repeat counter to draw text art.
+set rows to 6
+repeat rows times
+  set space to repeat_text(" ", rows minus index)
+  say space & repeat_text("*", 2 * index minus 1)
+end

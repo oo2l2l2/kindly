@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindly Studio</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v11zM3 11h18"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M4 16v4h16v-4"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 13 5 5 9-12"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</svg>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#23453c"/><path d="M12 10h8v28h-8zm9 13Q22 9 38 10q-2 14-17 13" fill="#caf09e"/><path d="M21 25q15-1 17 13-16 1-17-13" fill="#ffb99a"/></svg>Kindly <span>Studio</span></div>
+<div class="actions">
+<button id="open"><svg><use href="#folder"/></svg>Open</button><input id="filepick" type="file" accept=".kindly,.txt" hidden>
+<button id="savefile"><svg><use href="#save"/></svg>Save<span class="wide"> .kindly</span></button>
+<button id="guide" class="outline"><svg><use href="#book"/></svg>Guide</button>
+</div>
+</header>
+<main>
+<aside id="side">
+<div class="sidehead"><h2>Cookbook</h2><span id="total"></span></div>
+<label class="search"><svg><use href="#glass"/></svg><input type="search" placeholder="Find a recipe" id="filter" aria-label="Search cookbook"></label>
+<nav id="list" aria-label="Cookbook"></nav>
+</aside>
+<section id="desk">
+<div class="intro">
+<div><button id="recipes"><svg><use href="#book"/></svg>Recipes</button><div id="category"></div><h1 id="title"></h1><p id="note"></p></div>
+<button id="new" class="outline"><svg><use href="#plus"/></svg>New file</button>
+</div>
+<div class="panels">
+<section id="editor" class="panel">
+<div class="bar"><div class="filename"><svg><use href="#file"/></svg><span id="filename"></span></div><div class="actions"><button id="tests" title="Run test blocks">Test</button><button id="run" title="Run program (Ctrl or Command + Enter)"><svg viewBox="0 0 16 16" style="width:14px;fill:currentColor;stroke:none"><path d="M3 1L15 8 3 15z"/></svg>Run</button></div></div>
+<div class="codebox"><pre id="numbers" aria-hidden="true"></pre><div id="viewport"><pre id="color" aria-hidden="true"></pre><textarea id="source" aria-label="Kindly source code" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div></div>
+<div class="foot"><span id="cursor"></span><span>⌘ / Ctrl + Enter to run</span></div>
+</section>
+<section id="console" class="panel">
+<div class="bar"><h2><span class="angle">›_</span> Terminal</h2><button id="clear">Clear</button></div>
+<div id="log" role="log" aria-label="Program output"></div>
+<form id="prompt"><span>›</span><input id="command" placeholder="Type a command…" autocomplete="off" aria-label="Kindly command" autocapitalize="off" spellcheck="false"><button aria-label="Submit command">↵</button></form>
+<div class="foot"><span id="status">Ready</span><button id="help">.help</button></div>
+</section>
+</div>
+<footer><span>Kindly 0.1.0</span><span>Runs locally · Save your work before closing</span></footer>
+</section>
+</main>
+<dialog id="manual"><div class="bar"><h2>Kindly guide</h2><button id="close" aria-label="Close guide">✕</button></div>
+<div id="topics"></div><article id="page"></article></dialog>
+<script>/* BUNDLE */</script>
+<script>/* DATA */</script>
+<script>/* APP */</script>
+</body></html>

@@ -1,0 +1,12 @@
+# Sorting | Group teams
+# Find the highest scorer in each team.
+set people to [
+  {name: "Leo", team: "Pear", points: 12},
+  {name: "Maya", team: "Plum", points: 14},
+  {name: "An", team: "Pear", points: 20}
+]
+set teams to group(people, "team")
+for each team in sorted(keys(teams))
+  set winner to first(ranked(teams[team], "points"))
+  say team & ":", winner.name
+end

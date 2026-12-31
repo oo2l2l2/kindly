@@ -1,0 +1,6 @@
+# Text | Search notes
+# Match a phrase without worrying about capitals.
+set notes to ["Buy tea", "Plan team trip", "Clean desk"]
+set query to "TEA"
+keep notes where lower(it) contains lower(query)
+say notes

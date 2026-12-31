@@ -1,0 +1,8 @@
+# Basics | Count down
+# Count backwards and stop at zero.
+set remaining to 5
+while remaining is greater than 0
+  say remaining
+  set remaining to remaining minus 1
+end
+say "Launch!"

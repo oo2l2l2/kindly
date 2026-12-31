@@ -1,0 +1,13 @@
+# Play | Make a quiz
+# Ask two questions and count correct answers.
+set quiz to [{q: "Capital of Italy?", a: "rome"}, {q: "Three plus four?", a: "7"}]
+set score to 0
+for each card in quiz
+  ask card.q into reply
+  if lower(trim(reply)) is card.a
+    add 1 to score
+  else
+    say "Answer:", card.a
+  end
+end
+say score, "out of", count(quiz)

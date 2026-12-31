@@ -1,0 +1,5 @@
+# Tools | Update JSON
+# Decode data and add a field.
+set person to parse_json('{"name":"Milo","books":3}')
+set person to put(person, "books", person.books plus 1)
+say json(person)

@@ -1,0 +1,12 @@
+{
+  "name": "@oo2l2l2/kindly",
+  "version": "0.1.0",
+  "description": "A plain-English programming language for sorting data and building small tools",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/runtime.js",
+  "bin": { "kindly": "bin/kindly.js" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.js", "start": "node bin/kindly.js", "generate": "node tools/generate.js" },
+  "repository": "github:oo2l2l2/kindly"
+}

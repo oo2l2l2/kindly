@@ -1,0 +1,8 @@
+# Tools | Track low stock
+# Find products below the reorder level.
+set stock to [{item: "Oats", units: 7}, {item: "Tea", units: 2}, {item: "Rice", units: 3}]
+keep stock where it.units is less than 5
+sort stock by units
+for each row in stock
+  say "Buy", 10 minus row.units, "of", row.item
+end

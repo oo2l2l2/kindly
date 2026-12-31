@@ -1,0 +1,6 @@
+# Play | Make random pairs
+# Shuffle names and split into pairs.
+set people to ["Rose", "Leo", "Eli", "Ann", "Bea", "Kim"]
+for each pair in chunks(shuffle(people), 2)
+  say join(pair, " & ")
+end

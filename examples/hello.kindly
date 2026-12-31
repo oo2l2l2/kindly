@@ -1,0 +1,5 @@
+# Basics | Say hello
+# Use a name in a greeting.
+set name to "Mina"
+say "Hello, " & name & "!"
+say "Today is", today()

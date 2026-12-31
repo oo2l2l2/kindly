@@ -1,0 +1,10 @@
+# Tools | Make a receipt
+# Multiply prices by quantities, then total the cart.
+set cart to [{item: "Pencil", price: 1.5, qty: 4}, {item: "Book", price: 8, qty: 2}]
+set total to 0
+for each line in cart
+  set cost to line.price * line.qty
+  say line.item, "$" & fixed(cost, 2)
+  add cost to total
+end
+say "Total $" & fixed(total, 2)

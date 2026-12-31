@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+*.cjs
+*.log
+kindly-journal.txt
+kindly-sorted.txt
+dist/

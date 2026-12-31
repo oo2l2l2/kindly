@@ -1,0 +1,15 @@
+# Tools | Sort a text file
+# If kindly-input.txt exists, sort its lines into a new file.
+if exists("kindly-input.txt")
+  set rows to lines(read("kindly-input.txt"))
+  keep rows where trim(it) is not ""
+  sort rows
+  if exists("kindly-sorted.txt")
+    say "Move kindly-sorted.txt first."
+  else
+    write join(rows, "\n") to "kindly-sorted.txt"
+    say "Saved", count(rows), "rows."
+  end
+else
+  say "Create kindly-input.txt with one item per line."
+end

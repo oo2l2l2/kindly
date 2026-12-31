@@ -1,0 +1,8 @@
+# Play | Roll dice
+# Simulate 100 rolls and count each face.
+set rolls to range(1, 100)
+map rolls to random(1, 6)
+set counts to tally(rolls)
+for each face in range(1, 6)
+  say face, repeat_text("•", lookup(counts, text(face), 0))
+end

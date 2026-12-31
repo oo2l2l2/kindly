@@ -1,0 +1,11 @@
+# Text | Check a palindrome
+# Ignore spaces, punctuation and letter case.
+to palindrome(phrase)
+  set clean to replace(lower(phrase), "!", "")
+  set clean to join(words(clean), "")
+  return clean is reverse(clean)
+end
+say palindrome("Never odd or even!")
+test "a non-match"
+  expect not palindrome("home")
+end

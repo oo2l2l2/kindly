@@ -1,0 +1,8 @@
+# Numbers | Grow a sequence
+# Extend a list from the previous two numbers.
+set values_so_far to [0, 1]
+repeat 10 times
+  set n to count(values_so_far)
+  add values_so_far[n] + values_so_far[n - 1] to values_so_far
+end
+say values_so_far
